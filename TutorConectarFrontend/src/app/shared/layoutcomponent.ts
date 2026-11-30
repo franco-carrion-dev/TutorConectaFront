@@ -31,6 +31,7 @@ const MENU: Record<string, Item[]> = {
     { ruta: '/estudiante/panel', texto: 'Mi panel', icono: 'dashboard' },
     { ruta: '/estudiante/buscar', texto: 'Buscar tutores', icono: 'search' },
     { ruta: '/estudiante/sesiones', texto: 'Mis sesiones', icono: 'event' },
+    { ruta: '/estudiante/progreso', texto: 'Mi progreso', icono: 'trending_up' },
     { ruta: '/estudiante/pagos', texto: 'Mis pagos', icono: 'receipt_long' },
     { ruta: '/estudiante/perfil', texto: 'Mi perfil', icono: 'person' },
   ],

@@ -38,6 +38,7 @@ export class Uinsertcomponent implements OnInit {
   // datos del perfil al crear
   tarifa: number | null = null
   biografia = ''
+  password = ''   // lo que escribe el administrador; se envía como passwordHash (el backend lo cifra con BCrypt)
   presupuesto: number | null = null
 
   ngOnInit() {
@@ -46,7 +47,7 @@ export class Uinsertcomponent implements OnInit {
     this.edicion = this.id > 0
     if (this.edicion) {
       this.uS.listId(this.id).subscribe({
-        next: r => this.u = { ...r, passwordHash: '' },
+        next: r => { this.u = { ...r, passwordHash: '' }; this.password = '' },
         error: e => this.toast.http(e, 'No se pudo cargar el usuario'),
       })
     }
@@ -59,8 +60,9 @@ export class Uinsertcomponent implements OnInit {
     const u = this.u
     if (!u.nombre || !u.apellido || !u.email || !u.idRol) { this.error = 'Completa nombre, apellido, email y rol'; return }
     if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(u.email)) { this.error = 'Email no válido'; return }
-    if (!this.edicion && (!u.passwordHash || u.passwordHash.length < 6)) { this.error = 'La contraseña debe tener al menos 6 caracteres'; return }
+    if (!this.edicion && (!this.password || this.password.length < 6)) { this.error = 'La contraseña debe tener al menos 6 caracteres'; return }
     this.enviado = true
+    u.passwordHash = this.password
     if (!this.edicion && this.rolNombre() === 'TUTOR' && errTarifa(this.tarifa)) { this.error = errTarifa(this.tarifa); return }
     if (!this.edicion && this.rolNombre() === 'ESTUDIANTE' && errPresupuesto(this.presupuesto)) { this.error = errPresupuesto(this.presupuesto); return }
 
