@@ -33,6 +33,7 @@ import { Eperfiltutorcomponent } from './pages/estudiante/eperfiltutorcomponent'
 import { Esesionescomponent } from './pages/estudiante/esesionescomponent';
 import { Epagocomponent } from './pages/estudiante/epagocomponent';
 import { Epagoscomponent } from './pages/estudiante/epagoscomponent';
+import { Eprogresocomponent } from './pages/estudiante/eprogresocomponent';
 import { Salacomponent } from './pages/sala/salacomponent';
 import { Iniciocomponent } from './pages/iniciocomponent';
 
@@ -89,6 +90,7 @@ export const routes: Routes = [
           { path: 'sesiones', component: Esesionescomponent },
           { path: 'pago/:id', component: Epagocomponent },
           { path: 'pagos', component: Epagoscomponent },
+          { path: 'progreso', component: Eprogresocomponent },
           { path: 'perfil', component: Einsertcomponent },
         ],
       },

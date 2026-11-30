@@ -1,0 +1,45 @@
+<div class="page-head">
+  <div><h2>Mi progreso</h2><p>Reportes que tus tutores registran después de cada sesión</p></div>
+</div>
+<div class="filtros">
+  <label class="campo">Tutor
+    <select [(ngModel)]="idTutor" name="tutor">
+      <option [ngValue]="null">Todos</option>
+      @for (t of tutores; track t.idTutor) { <option [ngValue]="t.idTutor">{{ d.nombre(t.idUsuario) }}</option> }
+    </select>
+  </label>
+  <label class="campo">Materia
+    <select [(ngModel)]="idMateria" name="materia">
+      <option [ngValue]="null">Todas</option>
+      @for (m of materias; track m.idMateria) { <option [ngValue]="m.idMateria">{{ m.nombre }}</option> }
+    </select>
+  </label>
+</div>
+@if (lista.length) {
+  <div class="card">
+    <div class="small muted">Avance promedio</div>
+    <div class="barra-fila" style="grid-template-columns:1fr auto"><div class="pista"><div class="relleno verde" [style.width.%]="avance"></div></div><strong>{{ avance }}%</strong></div>
+  </div>
+}
+<div class="tabla">
+  <table>
+    <thead><tr><th>Fecha</th><th>Materia</th><th>Tutor</th><th>Progreso</th><th>Observaciones</th></tr></thead>
+    <tbody>
+      @for (r of lista; track r.idReporte) {
+        @let s = d.sesion(r.idSesion);
+        <tr>
+          <td>{{ r.fechaReporte | date:'dd/MM/yy' }}</td>
+          <td>{{ d.nombreMateria(s?.idMateria) }}</td>
+          <td>{{ r.nombreTutor || d.nombre(d.tutor(r.idTutor)?.idUsuario) }}</td>
+          <td style="min-width:150px">
+            <div class="small">{{ r.progreso }}</div>
+            @if (pct[r.progreso]) { <div class="barra-fila" style="grid-template-columns:1fr"><div class="pista"><div class="relleno verde" [style.width.%]="pct[r.progreso]"></div></div></div> }
+          </td>
+          <td class="small">{{ r.observaciones }}</td>
+        </tr>
+      } @empty {
+        <tr><td colspan="5"><div class="vacio"><span class="material-icons">trending_up</span>{{ cargando ? 'Cargando...' : 'Aún no tienes reportes de progreso' }}</div></td></tr>
+      }
+    </tbody>
+  </table>
+</div>
